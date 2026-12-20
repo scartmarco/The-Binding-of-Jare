@@ -1,0 +1,60 @@
+REVISAO TECNICA - V27
+=====================
+Base: V26. Escopo: estabilidade e desempenho, sem rebalanceamento.
+
+Alteracoes:
+1. Corrigido o atalho V: autorepeticao nao provoca teleportes e
+   redesenhos sucessivos durante a demonstracao do boss.
+2. Colisoes de tiros do jogador e inimigos: tabelas compactas,
+   com os mesmos quatro cantos e AABB de pedra usados anteriormente.
+3. Colisao de caminhada: extracao do bit diretamente.
+4. Compositor incremental: percorre apenas ate o ultimo slot sujo
+   nos passes de apagar/desenhar. Camadas e pixels nao mudam.
+5. Mapa legado sem referencias excluido da montagem; arquivo mantido.
+
+Preservado:
+- 57 constantes identicas, incluindo passos, cooldowns, vida, recarga,
+  alcance, tamanho das caixas, tempo de simulacao e invulnerabilidade.
+- Arte, layouts, IA, comportamento de ataques, HUD, audio e telas.
+- Colisoes diagonais, limites de portas e regras de progressao originais.
+
+Validacao local (interpretador de Assembly de teste; nao FPGRARS):
+- 18.000 consultas aleatorias comparadas com V26: mesmos resultados.
+- 1.200.468 posicoes exaustivas: mesmos resultados das regras originais.
+  341.598 pe; 434.304 tiro jogador; 424.566 tiro inimigo.
+- 120 cenas comparadas pixel a pixel com V26, ambos buffers:
+  195.016 escritas de video em cada versao.
+- Mais 125 cenas comparadas com compositor de referencia independente.
+- 2.000 passos de gameplay (400 por sala), mesmas entradas e estados.
+- Progressao normal nas cinco salas, bombas, vidro, chave e porta;
+  boss (12 acertos, invulnerabilidade ativa), 6 hits do jogador,
+  vitoria/derrota, artes dos menus, reset de 2464 bytes e cheat.
+- Ranges de todos os branches e saltos checados estaticamente.
+
+Medidas: instrucoes fonte interpretadas (nao FPS real)
+                        V26     V27
+Colisao de caminhada    35,50   32,50
+Colisao tiro jogador    47,47   34,50
+Colisao tiro inimigo*   40,88   34,50
+Render 120 cenas        1432585 1425464
+Dados montados          2199204 2129468 bytes (estimativa do parser)
+* Na V26 a checagem de limites acontecia no chamador; na V27
+  foi centralizada na rotina de colisao. Nenhuma checagem duplicada.
+Estas medidas nao garantem a mesma porcentagem de ganho de FPS
+no FPGRARS; o numero de escritas no bitmap permaneceu igual.
+
+Limitacoes / itens deliberadamente nao alterados:
+- Teclado MMIO fornece eventos e repeticoes, nao key-up; controle
+  atual mantido para nao alterar a sensacao de movimento.
+- Velocidade diagonal dos tiros e outros parametros de balanceamento
+  nao foram modificados.
+- Rotinas antigas nao usadas preservadas, evitando refatoracao extensa
+  na vespera da apresentacao.
+- Necessario executar a montagem e um ensaio no FPGRARS real,
+  incluindo entrada de teclado, audio e FPS.
+
+Ensaio recomendado:
+1. Monte MAIN_V27.asm e conecte Bitmap Display + Keyboard MMIO.
+2. Enter/Espaco inicia. W/A/S/D anda; I/J/K/L atira; E interage; B bomba.
+3. V demonstra boss na sala final com meio coracao; acerte-o uma vez.
+4. Enter/Espaco retorna ao menu; pressione novamente para uma nova partida.

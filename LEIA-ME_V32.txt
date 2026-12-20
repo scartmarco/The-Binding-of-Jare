@@ -1,0 +1,51 @@
+MAIN V32 - REINICIO ENTRE PARTIDAS
+=================================
+
+Base: V31, que foi zerada no FPGRARS Windows com JOGAR_V31.bat.
+
+CORRECAO
+--------
+Na V31, o usuario observou que voltar do resultado para o menu
+funcionava, mas iniciar outra partida repetia a morte ou vitoria
+da partida anterior. Isso indica que o estado antigo permanecia
+apos a tentativa de restauracao. A causa interna no FPGRARS
+nao foi reproduzida em nosso ambiente de teste.
+
+O reset da V32 nao depende mais do snapshot capturado em RAM
+nem da tabela de intervalos da V31. GAME_RESTORE restabelece
+diretamente os valores de uma nova partida:
+- sala inicial, mapa, protagonista, 3 coracoes;
+- bombas, chave, passagem secreta, porta e cooldowns;
+- todos os inimigos e o boss, projeteis e invulnerabilidade;
+- estados de vitoria, derrota, cheat, audio, HUD e renderizacao.
+
+As reservas de dados antigas foram mantidas para nao mudar os
+enderecos das artes e tabelas do jogo. Nenhuma rotina de
+movimentacao, tiro, IA, colisao, audio, boss ou desenho durante
+a partida foi modificada.
+
+COMO JOGAR
+----------
+1. Extraia o ZIP.
+2. Copie seu executavel FPGRARS para a pasta MAIN_V32.
+3. Execute JOGAR_V32.bat (mesma pilha de 128 MiB da V31).
+4. Inicie com Enter ou Espaco. 
+5. Depois de vencer ou morrer, Enter ou Espaco volta ao menu.
+6. Pressione Enter ou Espaco outra vez para iniciar nova partida.
+
+TESTES LOCAIS
+-------------
+- 10 derrotas e 10 vitorias (20 reinicios) pelo fluxo real de telas
+  em interpretador de teste RV32, alternando Enter e Espaco.
+  Estado inicial, framebuffers, pilha e movimento conferidos apos
+  cada reinicio. HP de derrota/vitoria ajustado no ensaio.
+- 2271 bytes de estado mutavel foram artificialmente corrompidos
+  e restaurados aos valores originais, mesmo com snapshot e
+  tabela legados corrompidos.
+- 11480 iteracoes de gameplay comparadas com a V31: mesmos estados,
+  pixels, notas MIDI, chamadas de tempo e profundidade da pilha.
+- Dados montados identicos byte a byte aos da V31; apenas
+  game_screens.s alterado no Assembly, alem de renomear o MAIN.
+- O FPGRARS Windows nao esta disponivel aqui. O reinicio deve
+  ser confirmado nele; nao ha garantia de que o defeito do
+  simulador esteja resolvido antes desse teste.

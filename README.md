@@ -6,7 +6,13 @@ Jogo de ação e exploração desenvolvido em **Assembly RISC-V** como Trabalho 
 
 Inspirado nas mecânicas de *The Binding of Isaac*, o projeto implementa um jogo completo sem o uso de uma engine gráfica, aplicando conceitos de arquitetura de computadores, organização de memória, representação de dados e programação de baixo nível.
 
-<!-- Opcional: inserir GIF ou vídeo demonstrativo da V32. -->
+## Demonstração
+
+
+
+https://github.com/user-attachments/assets/2e8870c1-d7a2-4c46-8794-a009d90b7688
+
+
 
 ## Funcionalidades
 
